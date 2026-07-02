@@ -1,0 +1,18 @@
+{
+  "name": "evidence_signals",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": true, "foreign_key": { "references": "workspaces.id" } },
+    { "name": "project_id", "type": "UUID", "required": true, "foreign_key": { "references": "projects.id" } },
+    { "name": "evidence_source", "type": "TEXT", "required": true },
+    { "name": "evidence_type", "type": "TEXT", "required": true },
+    { "name": "title", "type": "TEXT", "required": true },
+    { "name": "description", "type": "TEXT", "required": false },
+    { "name": "actor", "type": "TEXT", "required": false },
+    { "name": "occurred_at", "type": "DATETIME", "required": true },
+    { "name": "metadata", "type": "TEXT", "required": false, "default": "{}" },
+    { "name": "verified", "type": "BOOLEAN", "required": true, "default": true }
+  ],
+  "config": {}
+}

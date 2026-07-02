@@ -1,0 +1,21 @@
+{
+  "name": "integration_logs",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": true, "foreign_key": { "references": "workspaces.id" } },
+    { "name": "connector_id", "type": "TEXT", "required": true, "foreign_key": { "references": "connector_registry.id" } },
+    { "name": "event_type", "type": "TEXT", "required": true },
+    { "name": "status", "type": "TEXT", "required": true },
+    { "name": "payload_size", "type": "INTEGER", "required": false, "default": 0 },
+    { "name": "tool_calls_count", "type": "INTEGER", "required": false, "default": 0 },
+    { "name": "details", "type": "TEXT", "required": false },
+    { "name": "tool_calls_today", "type": "INTEGER", "required": true, "default": 0 },
+    { "name": "tool_calls_this_month", "type": "INTEGER", "required": true, "default": 0 },
+    { "name": "estimated_monthly_usage", "type": "INTEGER", "required": true, "default": 0 },
+    { "name": "remaining_budget", "type": "INTEGER", "required": true, "default": 20000 },
+    { "name": "provider_used", "type": "TEXT", "required": true, "default": "composio" },
+    { "name": "last_connector_activity", "type": "TEXT", "required": false }
+  ],
+  "config": {}
+}

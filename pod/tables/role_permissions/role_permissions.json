@@ -1,0 +1,11 @@
+{
+  "name": "role_permissions",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "id", "type": "TEXT", "required": true },
+    { "name": "role_id", "type": "TEXT", "required": true, "foreign_key": { "references": "roles.id" } },
+    { "name": "permission_id", "type": "TEXT", "required": true, "foreign_key": { "references": "permissions.id" } }
+  ],
+  "config": {}
+}

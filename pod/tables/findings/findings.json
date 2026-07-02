@@ -1,0 +1,15 @@
+{
+  "name": "findings",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": false },
+    { "name": "project_id", "type": "TEXT", "required": false },
+    { "name": "title", "type": "TEXT", "required": true },
+    { "name": "content", "type": "TEXT", "required": false },
+    { "name": "category", "type": "ENUM", "required": true, "default": "process", "options": ["delivery", "process", "quality", "governance"] },
+    { "name": "confidence", "type": "INTEGER", "required": false, "default": 85 },
+    { "name": "occurred_at", "type": "DATE", "required": false }
+  ],
+  "config": {}
+}

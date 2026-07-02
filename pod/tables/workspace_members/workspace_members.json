@@ -1,0 +1,12 @@
+{
+  "name": "workspace_members",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": true, "foreign_key": { "references": "workspaces.id" } },
+    { "name": "role_id", "type": "TEXT", "required": true, "foreign_key": { "references": "roles.id" } },
+    { "name": "status", "type": "ENUM", "required": true, "default": "active", "options": ["active", "suspended", "invited"] },
+    { "name": "joined_at", "type": "DATETIME", "required": true }
+  ],
+  "config": {}
+}

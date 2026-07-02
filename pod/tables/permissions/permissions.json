@@ -1,0 +1,11 @@
+{
+  "name": "permissions",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "id", "type": "TEXT", "required": true },
+    { "name": "name", "type": "TEXT", "required": true, "unique": true },
+    { "name": "description", "type": "TEXT", "required": false }
+  ],
+  "config": {}
+}

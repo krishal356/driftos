@@ -1,0 +1,17 @@
+{
+  "name": "recommendations",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": false },
+    { "name": "project_id", "type": "TEXT", "required": false },
+    { "name": "drift_id", "type": "TEXT", "required": true },
+    { "name": "title", "type": "TEXT", "required": true },
+    { "name": "action", "type": "TEXT", "required": true },
+    { "name": "impact_estimate", "type": "TEXT", "required": false },
+    { "name": "owner", "type": "TEXT", "required": false },
+    { "name": "status", "type": "ENUM", "required": true, "default": "pending", "options": ["pending", "accepted", "rejected", "modified", "completed", "expired", "superseded"] },
+    { "name": "created_at", "type": "DATE", "required": false }
+  ],
+  "config": {}
+}

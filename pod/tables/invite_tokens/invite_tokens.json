@@ -1,0 +1,22 @@
+{
+  "name": "invite_tokens",
+  "primary_key_column": "token",
+  "enable_rls": false,
+  "columns": [
+    { "name": "token", "type": "TEXT", "required": true },
+    { "name": "workspace_id", "type": "UUID", "required": true, "foreign_key": { "references": "workspaces.id" } },
+    { "name": "role_id", "type": "TEXT", "required": true, "foreign_key": { "references": "roles.id" } },
+    { "name": "created_by", "type": "UUID", "required": true },
+    { "name": "accepted_at", "type": "DATETIME", "required": false },
+    { "name": "accepted_by", "type": "UUID", "required": false },
+    { "name": "revoked_at", "type": "DATETIME", "required": false },
+    { "name": "revoked_by", "type": "UUID", "required": false },
+    { "name": "usage_limit", "type": "INTEGER", "required": true, "default": 1 },
+    { "name": "usage_count", "type": "INTEGER", "required": true, "default": 0 },
+    { "name": "invitation_status", "type": "ENUM", "required": true, "default": "active", "options": ["active", "accepted", "revoked", "expired"] },
+    { "name": "invitation_type", "type": "ENUM", "required": true, "default": "link", "options": ["link", "email"] },
+    { "name": "last_accessed_at", "type": "DATETIME", "required": false },
+    { "name": "expires_at", "type": "DATETIME", "required": true }
+  ],
+  "config": {}
+}

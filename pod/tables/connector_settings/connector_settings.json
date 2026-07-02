@@ -1,0 +1,11 @@
+{
+  "name": "connector_settings",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": true, "foreign_key": { "references": "workspaces.id" } },
+    { "name": "connector_id", "type": "TEXT", "required": true, "foreign_key": { "references": "connector_registry.id" } },
+    { "name": "config_values", "type": "TEXT", "required": true, "default": "{}" }
+  ],
+  "config": {}
+}

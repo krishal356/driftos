@@ -1,0 +1,14 @@
+{
+  "name": "decisions",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": false },
+    { "name": "project_id", "type": "UUID", "required": false },
+    { "name": "title", "type": "TEXT", "required": true },
+    { "name": "owner", "type": "TEXT", "required": false },
+    { "name": "date", "type": "DATETIME", "required": false },
+    { "name": "context", "type": "TEXT", "required": false }
+  ],
+  "config": {}
+}

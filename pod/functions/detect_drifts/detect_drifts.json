@@ -1,0 +1,34 @@
+{
+  "name": "detect_drifts",
+  "description": "TODO: what this function does.",
+  "type": "API",         // API = sync request/response; JOB = async background run
+  "visibility": "POD",   // PERSONAL | POD | PUBLIC | RESTRICTED
+  "code": { "$file": "code.py" },
+  "permissions": { "grants": [
+    {
+      "resource_type": "datastore_table",
+      "resource_name": "tasks",
+      "permission_ids": [
+        "datastore.table.read",
+        "datastore.record.read"
+      ]
+    },
+    {
+      "resource_type": "datastore_table",
+      "resource_name": "drifts",
+      "permission_ids": [
+        "datastore.table.read",
+        "datastore.record.read",
+        "datastore.record.write"
+      ]
+    },
+    {
+      "resource_type": "agent",
+      "resource_name": "drift-agent",
+      "permission_ids": [
+        "agent.read",
+        "agent.execute"
+      ]
+    }
+  ] }
+}

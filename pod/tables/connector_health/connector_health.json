@@ -1,0 +1,18 @@
+{
+  "name": "connector_health",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": true, "foreign_key": { "references": "workspaces.id" } },
+    { "name": "connector_id", "type": "TEXT", "required": true, "foreign_key": { "references": "connector_registry.id" } },
+    { "name": "status", "type": "TEXT", "required": true, "default": "healthy" },
+    { "name": "last_checked_at", "type": "TEXT", "required": true },
+    { "name": "error_message", "type": "TEXT", "required": false },
+    { "name": "last_successful_event", "type": "TEXT", "required": false },
+    { "name": "last_sync", "type": "TEXT", "required": false },
+    { "name": "consecutive_failures", "type": "INTEGER", "required": true, "default": 0 },
+    { "name": "connection_health", "type": "TEXT", "required": true, "default": "healthy" },
+    { "name": "authentication_status", "type": "TEXT", "required": true, "default": "authenticated" }
+  ],
+  "config": {}
+}

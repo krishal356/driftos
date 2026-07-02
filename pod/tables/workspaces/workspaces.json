@@ -1,0 +1,14 @@
+{
+  "name": "workspaces",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "name", "type": "TEXT", "required": true },
+    { "name": "slug", "type": "TEXT", "required": true, "unique": true },
+    { "name": "logo_url", "type": "TEXT", "required": false },
+    { "name": "description", "type": "TEXT", "required": false },
+    { "name": "timezone", "type": "TEXT", "required": true, "default": "UTC" },
+    { "name": "created_by", "type": "UUID", "required": true }
+  ],
+  "config": {}
+}

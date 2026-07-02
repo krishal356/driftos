@@ -1,0 +1,37 @@
+{
+  "name": "detect-drifts",
+  "description": "Triggered on task changes to detect and resolve drifts.",
+  "start": {
+    "type": "DATASTORE_EVENT",
+    "config": {
+      "table_name": "tasks",
+      "operations": ["INSERT", "UPDATE"]
+    }
+  },
+  "nodes": [
+    {
+      "id": "detect",
+      "type": "FUNCTION",
+      "label": "Detect Drifts",
+      "config": {
+        "function_name": "detect_drifts",
+        "input_mapping": {
+          "task_id": { "type": "expression", "value": "start.metadata.record_id" }
+        }
+      }
+    },
+    {
+      "id": "end",
+      "type": "END",
+      "label": "Done"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "detect",
+      "target": "end"
+    }
+  ],
+  "visibility": "POD"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "detect-drifts-trigger",
+  "schedule_type": "DATASTORE",
+  "config": {
+    "table_name": "tasks",
+    "operations": ["INSERT", "UPDATE"]
+  },
+  "workflow_name": "detect-drifts",
+  "is_active": true,
+  "visibility": "POD"
+}

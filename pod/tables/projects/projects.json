@@ -1,0 +1,12 @@
+{
+  "name": "projects",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": true, "foreign_key": { "references": "workspaces.id" } },
+    { "name": "name", "type": "TEXT", "required": true },
+    { "name": "description", "type": "TEXT", "required": false },
+    { "name": "created_by", "type": "UUID", "required": true }
+  ],
+  "config": {}
+}

@@ -1,0 +1,14 @@
+{
+  "name": "promises",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": false },
+    { "name": "project_id", "type": "UUID", "required": false },
+    { "name": "title", "type": "TEXT", "required": true },
+    { "name": "owner", "type": "TEXT", "required": false },
+    { "name": "due_date", "type": "DATE", "required": false },
+    { "name": "status", "type": "ENUM", "required": true, "default": "pending", "options": ["pending", "kept", "broken"] }
+  ],
+  "config": {}
+}

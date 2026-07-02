@@ -1,0 +1,24 @@
+{
+  "name": "drift-agent",
+  "description": "Explain task execution drift and suggest recovery actions.",
+  "instruction": { "$file": "instruction.md" },
+  "toolsets": [],
+  "visibility": "POD",
+  "agent_runtime": {
+    "profile_id": "019eff0a-dd1c-7635-a6e8-90a4392e9eab"
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "issue": { "type": "string" },
+      "impact": { "type": "string" },
+      "confidence": { "type": "integer" },
+      "recovery_suggestions": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    },
+    "required": ["issue", "impact", "confidence", "recovery_suggestions"]
+  },
+  "permissions": { "grants": [] }
+}

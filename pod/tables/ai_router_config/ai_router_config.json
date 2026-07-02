@@ -1,0 +1,13 @@
+{
+  "name": "ai_router_config",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": true, "foreign_key": { "references": "workspaces.id" } },
+    { "name": "routing_preference", "type": "TEXT", "required": true, "default": "balanced" },
+    { "name": "feature_routing_json", "type": "TEXT", "required": false },
+    { "name": "provider_priorities_json", "type": "TEXT", "required": false },
+    { "name": "updated_at", "type": "DATE", "required": false }
+  ],
+  "config": {}
+}

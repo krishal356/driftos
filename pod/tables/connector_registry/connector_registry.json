@@ -1,0 +1,16 @@
+{
+  "name": "connector_registry",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "id", "type": "TEXT", "required": true },
+    { "name": "name", "type": "TEXT", "required": true },
+    { "name": "category", "type": "TEXT", "required": true },
+    { "name": "logo_url", "type": "TEXT", "required": false },
+    { "name": "description", "type": "TEXT", "required": false },
+    { "name": "provider_type", "type": "TEXT", "required": true, "default": "composio" },
+    { "name": "is_active", "type": "BOOLEAN", "required": true, "default": true },
+    { "name": "evidence_types", "type": "TEXT", "required": false }
+  ],
+  "config": {}
+}

@@ -1,0 +1,38 @@
+{
+  "name": "workspace-init",
+  "description": "Triggered when a new workspace is created to initialize roles, permissions, settings, and defaults.",
+  "start": {
+    "type": "DATASTORE_EVENT",
+    "config": {
+      "table_name": "workspaces",
+      "operations": ["INSERT"]
+    }
+  },
+  "nodes": [
+    {
+      "id": "init_logic",
+      "type": "FUNCTION",
+      "label": "Initialize Settings & RBAC",
+      "config": {
+        "function_name": "initialize_workspace",
+        "input_mapping": {
+          "workspace_id": { "type": "expression", "value": "start.metadata.record_id" },
+          "user_id": { "type": "expression", "value": "start.record.created_by" }
+        }
+      }
+    },
+    {
+      "id": "end",
+      "type": "END",
+      "label": "Initialized"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "init_logic",
+      "target": "end"
+    }
+  ],
+  "visibility": "POD"
+}

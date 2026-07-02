@@ -1,0 +1,13 @@
+{
+  "name": "notifications",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": true, "foreign_key": { "references": "workspaces.id" } },
+    { "name": "title", "type": "TEXT", "required": true },
+    { "name": "message", "type": "TEXT", "required": true },
+    { "name": "channel", "type": "ENUM", "required": true, "options": ["slack", "email", "in_app"] },
+    { "name": "status", "type": "ENUM", "required": true, "default": "unread", "options": ["unread", "read", "sent", "failed"] }
+  ],
+  "config": {}
+}

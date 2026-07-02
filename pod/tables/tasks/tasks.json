@@ -1,0 +1,17 @@
+{
+  "name": "tasks",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": false },
+    { "name": "project_id", "type": "UUID", "required": false },
+    { "name": "title", "type": "TEXT", "required": true },
+    { "name": "description", "type": "TEXT", "required": false },
+    { "name": "status", "type": "ENUM", "required": true, "default": "todo", "options": ["todo", "in_progress", "blocked", "done"] },
+    { "name": "due_date", "type": "DATE", "required": false },
+    { "name": "expected_completion_date", "type": "DATE", "required": false },
+    { "name": "owner", "type": "TEXT", "required": false },
+    { "name": "progress", "type": "INTEGER", "default": 0 }
+  ],
+  "config": {}
+}

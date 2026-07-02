@@ -1,0 +1,19 @@
+{
+  "name": "ai_routing_logs",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": true, "foreign_key": { "references": "workspaces.id" } },
+    { "name": "provider", "type": "TEXT", "required": true },
+    { "name": "model", "type": "TEXT", "required": true },
+    { "name": "latency_ms", "type": "INTEGER", "required": true },
+    { "name": "fallback_chain", "type": "TEXT", "required": false },
+    { "name": "retry_count", "type": "INTEGER", "required": true },
+    { "name": "reason_selected", "type": "TEXT", "required": false },
+    { "name": "capabilities_matched", "type": "TEXT", "required": false },
+    { "name": "routing_decision", "type": "TEXT", "required": false },
+    { "name": "workflow_id", "type": "TEXT", "required": false },
+    { "name": "timestamp", "type": "DATETIME", "required": true }
+  ],
+  "config": {}
+}

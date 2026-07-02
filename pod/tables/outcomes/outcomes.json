@@ -1,0 +1,19 @@
+{
+  "name": "outcomes",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    { "name": "workspace_id", "type": "UUID", "required": false },
+    { "name": "project_id", "type": "TEXT", "required": false },
+    { "name": "recommendation_id", "type": "TEXT", "required": true },
+    { "name": "status", "type": "ENUM", "required": true, "default": "accepted", "options": ["accepted", "rejected", "modified", "completed", "ignored", "cancelled", "expired", "superseded"] },
+    { "name": "approved_by", "type": "TEXT", "required": false },
+    { "name": "rejected_by", "type": "TEXT", "required": false },
+    { "name": "effectiveness", "type": "TEXT", "required": false },
+    { "name": "resolution_summary", "type": "TEXT", "required": false },
+    { "name": "lessons_learned", "type": "TEXT", "required": false },
+    { "name": "created_at", "type": "DATE", "required": false },
+    { "name": "updated_at", "type": "DATE", "required": false }
+  ],
+  "config": {}
+}
